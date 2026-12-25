@@ -42,6 +42,7 @@ docs/
 reference-pages/   — сохранённые HTML страниц стенда для разбора разметки (не коммитятся)
 src/test/resources/
   selenide.properties — настройки Selenide (ожидания, скриншоты, размер окна)
+  schemas/            — JSON-схемы ответов API (products-list, brands-list)
 ```
 
 ## Важные настройки
