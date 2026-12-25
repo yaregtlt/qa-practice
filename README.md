@@ -76,8 +76,8 @@ JDK 17: `F:\IntelliJ_IDEA\jdk-17.0.12`, Maven: `F:\IntelliJ_IDEA\plugins\maven\l
 |---|---|
 | 1. Окружение и первый UI-тест | ✅ принято |
 | 2. Selenide глубже: локаторы, ожидания, коллекции | ✅ принято |
-| 3. Page Object + компоненты + Allure | 🔄 в работе |
-| 4. API-тесты: REST Assured, CRUD, модели, схемы | ⏳ |
+| 3. Page Object + компоненты + Allure | ✅ принято |
+| 4. API-тесты: REST Assured, CRUD, модели, схемы | 🔄 в работе |
 | 5. Гибрид: API + UI в одном сценарии | ⏳ |
 | 6. Параметризация, тестовые данные, стабильность | ⏳ |
 | 7. CI (GitHub Actions) и отчёт Allure | ⏳ |
