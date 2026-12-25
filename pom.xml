@@ -20,6 +20,9 @@
         <junit.version>5.14.5</junit.version>
         <junit-platform.version>1.14.5</junit-platform.version>
         <allure.version>2.35.6</allure.version>
+        <allure-maven.version>2.18.0</allure-maven.version>
+        <!-- Версия Allure CLI для генерации отчёта: 2.35.6 в Maven Central нет (есть 2.35.1) -->
+        <allure-report.version>2.35.1</allure-report.version>
         <rest-assured.version>5.5.7</rest-assured.version>
         <assertj.version>3.27.7</assertj.version>
         <jackson.version>2.19.2</jackson.version>
@@ -36,10 +39,10 @@
             <groupId>com.codeborne</groupId>
             <artifactId>selenide</artifactId>
             <version>${selenide.version}</version>
-            <scope>test</scope>
-        </dependency>
+        <!--<scope>test</scope>-->
+    </dependency>
 
-        <!-- JUnit 5: api + engine + params -->
+    <!-- JUnit 5: api + engine + params -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
@@ -58,6 +61,14 @@
         <dependency>
             <groupId>io.qameta.allure</groupId>
             <artifactId>allure-jupiter</artifactId>
+            <version>${allure.version}</version>
+            <!--<scope>test</scope>-->
+        </dependency>
+
+        <!-- Selenide → Allure: шаги Selenide в отчёте и скриншоты при падении -->
+        <dependency>
+            <groupId>io.qameta.allure</groupId>
+            <artifactId>allure-selenide</artifactId>
             <version>${allure.version}</version>
             <scope>test</scope>
         </dependency>
@@ -118,6 +129,17 @@
                 <configuration>
                     <release>17</release>
                     <parameters>true</parameters>
+                </configuration>
+            </plugin>
+
+            <!-- Отчёт Allure: mvn allure:serve (открыть) / mvn allure:report (собрать в target/site) -->
+            <plugin>
+                <groupId>io.qameta.allure</groupId>
+                <artifactId>allure-maven</artifactId>
+                <version>${allure-maven.version}</version>
+                <configuration>
+                    <reportVersion>${allure-report.version}</reportVersion>
+                    <resultsDirectory>${project.build.directory}/allure-results</resultsDirectory>
                 </configuration>
             </plugin>
 

@@ -3,4 +3,6 @@ target/
 *.iml
 build/
 allure-results/
+.allure/
+reference-pages/
 .DS_Store
