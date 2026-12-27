@@ -5,19 +5,18 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import io.qameta.allure.*;
 import io.restassured.path.json.JsonPath;
 import io.restassured.response.Response;
-import org.junit.jupiter.api.*;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import ru.practice.api.clients.AccountClient;
-import ru.practice.api.clients.CatalogClient;
 import ru.practice.api.models.AccountData;
 import ru.practice.api.models.UserDetails;
 import ru.practice.api.models.UserResponse;
-import java.util.List;
-import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
-import static org.assertj.core.api.Assertions.assertThat;
 
 import java.util.UUID;
+
+import static org.assertj.core.api.Assertions.assertThat;
 
 @Epic("API")
 @Feature("Аккаунт")
@@ -143,30 +142,26 @@ public class AccountApiTest {
     @Test
     @Story("Вход")
     @Severity(SeverityLevel.NORMAL)
-    @DisplayName("Вход без ввода пароля")
+    @DisplayName("Вход без пароля — responseCode 400")
     void verifyLoginWithoutPasswordReturnsBadRequest() {
-        AccountData account = AccountData.valid(email);
-        assertMessage(accountClient.createAccount(account), 201, "User created!");
         Response detailsResponse = accountClient.verifyLoginWithoutPassword(email);
         detailsResponse.then().statusCode(200);
         JsonPath detailsJson = detailsResponse.jsonPath();
         assertThat(detailsJson.getInt("responseCode")).isEqualTo(400);
-        assertThat(detailsJson.getString("message ")).
-                isEqualTo("Bad request, email or password parameter is missing in POST request.");
+        assertThat(detailsJson.getString("message"))
+                .isEqualTo("Bad request, email or password parameter is missing in POST request.");
     }
 
     @Test
     @Story("Вход")
     @Severity(SeverityLevel.MINOR)
-    @DisplayName("Удаление аккаунта без ввода пароля")
+    @DisplayName("DELETE /verifyLogin не поддерживается — responseCode 405")
     void deleteVerifyLoginIsNotAllowed() {
-        AccountData account = AccountData.valid(email);
-        assertMessage(accountClient.createAccount(account), 201, "User created!");
         Response detailsResponse = accountClient.deleteVerifyLogin();
         detailsResponse.then().statusCode(200);
         JsonPath detailsJson = detailsResponse.jsonPath();
         assertThat(detailsJson.getInt("responseCode")).isEqualTo(405);
-        assertThat(detailsJson.getString("message ")).
-                isEqualTo("This request method is not supported.");
+        assertThat(detailsJson.getString("message"))
+                .isEqualTo("This request method is not supported.");
     }
 }

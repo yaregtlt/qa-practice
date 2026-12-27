@@ -43,6 +43,8 @@ public class CatalogApiTest {
         Response getBrands = new CatalogClient().getBrands();
         JsonPath json = getBrands.jsonPath();
         getBrands.then().statusCode(200);
+        getBrands.then().body(matchesJsonSchemaInClasspath(
+                "schemas/brands-list-schema.json"));
         assertThat(json.getInt("responseCode")).isEqualTo(200);
         assertThat(json.getList("brands.brand", String.class)).isNotEmpty().contains("Polo","Madame","Babyhug");
     }
